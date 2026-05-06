@@ -1,0 +1,97 @@
+✅ Practical 1: Activation Functions
+🔹 Detailed Description (Viva Ready)
+
+In this practical, we plot and study different activation functions used in neural networks.
+
+An activation function decides whether a neuron should be activated or not. It takes the weighted sum of inputs + bias and converts it into an output.
+
+👉 Without activation functions:
+
+Neural networks behave like linear models
+Cannot solve complex problems
+
+👉 With activation functions:
+
+Introduce non-linearity
+Help neural networks learn complex patterns
+🔹 Activation Functions Covered
+1️⃣ Sigmoid Function
+
+A(x)=
+1+e
+−x
+1
+	​
+
+
+✔️ Key Points:
+Output range: 0 to 1
+S-shaped curve
+Used in binary classification
+✔️ Limitation:
+Vanishing gradient problem
+2️⃣ Tanh Function
+
+tanh(x)
+
+✔️ Key Points:
+Output range: -1 to 1
+Centered at zero
+Better than sigmoid for hidden layers
+3️⃣ ReLU Function
+
+A(x)=max(0,x)
+
+✔️ Key Points:
+Output: 0 if x < 0, else x
+Fast computation
+Most widely used
+4️⃣ Linear Function
+
+A(x)=x
+
+✔️ Key Points:
+Straight line
+No non-linearity
+Used in regression output
+💻 Code Explanation
+🔹 Step 1: Import Libraries
+import numpy as np
+import matplotlib.pyplot as plt
+numpy → mathematical operations
+matplotlib → plotting graphs
+🔹 Step 2: Create Input Values
+x = np.linspace(-10, 10, 100)
+Generates values from -10 to 10
+These values are input to functions
+🔹 Step 3: Sigmoid Plot
+y = 1 / (1 + np.exp(-x))
+plt.plot(x, y)
+plt.title("Sigmoid Function")
+plt.show()
+np.exp(-x) → calculates exponential
+Computes sigmoid output
+Graph is displayed
+🔹 Step 4: Tanh Plot
+y = np.tanh(x)
+Uses built-in tanh function
+🔹 Step 5: ReLU Plot
+y = np.maximum(0, x)
+Returns:
+0 if negative
+x if positive
+🔹 Step 6: Linear Plot
+y = x
+Straight line function
+🔹 Step 7: Plot Display
+plt.plot(x, y)
+plt.title("...")
+plt.show()
+Each function plotted separately
+show() displays graph
+🧠 Important Viva Points
+Activation function introduces non-linearity
+Sigmoid → binary output
+Tanh → zero-centered
+ReLU → fastest and most used
+Linear → used in regression

@@ -1,0 +1,135 @@
+Practical 4: Perceptron Learning Law with Decision Regions
+🔹 Detailed Description (Viva Ready)
+
+In this practical, we demonstrate the Perceptron Learning Law and visualize its decision regions using graphs.
+
+A perceptron is a simple neural network that classifies data into two classes by learning a linear decision boundary. The learning process involves adjusting weights based on the error between predicted and actual outputs.
+
+This practical is divided into two parts:
+
+✔️ Part 1:
+
+We generate random data and use a built-in perceptron (sklearn) to learn and classify the data. The decision boundary is visualized using a contour plot.
+
+✔️ Part 2:
+
+We manually implement the perceptron learning rule using a simple logical dataset (AND gate). The weights are updated step-by-step, and the final decision region is plotted.
+
+This practical helps us understand:
+
+How a perceptron learns from data
+How weights are updated using error
+How a linear decision boundary separates classes
+🔹 Core Concept (Very Important)
+
+The perceptron learns a decision boundary of the form:
+
+w1x1+w2x2+b=0
+One side of the line → class +1
+Other side → class -1
+💻 Code Explanation (Step-by-Step in Sentences)
+🔸 PART 1: Using sklearn Perceptron
+🔹 Data Generation
+X = np.random.randn(100, 2)
+y = np.where(X[:, 0] + X[:, 1] > 0, 1, -1)
+
+Here, we generate 100 random 2D data points. Each point has two features.
+
+The labels are assigned based on a condition:
+
+If x1 + x2 > 0 → class 1
+Otherwise → class -1
+
+This makes the data linearly separable, meaning a straight line can divide the two classes.
+
+🔹 Model Training
+clf = Perceptron(random_state=0)
+clf.fit(X, y)
+
+We create a perceptron model using sklearn and train it using the dataset.
+
+During training, the model automatically adjusts weights to correctly classify the data.
+
+🔹 Creating Grid for Visualization
+xx, yy = np.meshgrid(...)
+
+We create a grid of points covering the entire region of the graph.
+This helps in predicting the class of every point in the space.
+
+🔹 Prediction
+Z = clf.predict(...)
+
+The model predicts the class for each point in the grid.
+These predictions are used to form the decision region.
+
+🔹 Plotting
+plt.contourf(...)
+plt.scatter(...)
+contourf shows the decision regions (background colors)
+scatter shows actual data points
+
+This gives a visual understanding of how the perceptron separates the data.
+
+🔸 PART 2: Manual Perceptron Implementation
+🔹 Dataset
+X = [[0,0], [1,0], [0,1], [1,1]]
+Y = [-1, -1, -1, 1]
+
+This is an AND gate dataset:
+
+Only (1,1) belongs to positive class
+All others belong to negative class
+🔹 Initialization
+w = np.zeros(...)
+b = 0
+
+Weights and bias are initialized to zero.
+
+🔹 Training Process
+for _ in range(6):
+
+The model is trained for multiple iterations to improve accuracy.
+
+🔹 Prediction
+y_pred = np.sign(np.dot(X[i], w) + b)
+
+The perceptron calculates the weighted sum and uses the sign function to classify:
+
+Positive → +1
+Negative → -1
+🔹 Weight Update Rule
+if y_pred != Y[i]:
+    w += 0.3 * Y[i] * X[i]
+    b += 0.3 * Y[i]
+
+This is the Perceptron Learning Law.
+
+If the prediction is wrong:
+
+We update weights and bias
+This helps reduce future errors
+🔹 Decision Region Plot
+Z = np.sign(...)
+
+The trained model predicts class values for all grid points.
+Then we plot decision regions using contour plot.
+
+🧠 How Learning Happens (Simple Explanation)
+
+👉 Initially, weights are zero → predictions are wrong
+👉 When error occurs → weights are updated
+👉 Over multiple iterations → model learns correct boundary
+
+🔥 Best Viva Explanation (4–5 Lines)
+
+👉 “In this practical, we demonstrated perceptron learning law and visualized decision regions. In the first part, we used sklearn to train a perceptron on linearly separable data. In the second part, we manually implemented perceptron learning where weights are updated whenever prediction is incorrect. The final decision boundary is visualized using contour plots, showing how the perceptron separates classes.”
+
+⚠️ Important Viva Points
+Perceptron creates a linear boundary
+Uses sign activation function
+Learning is error-based
+Works only for linearly separable data
+Decision region shows classification visually
+🎯 Smart Viva Line
+
+👉 “The perceptron iteratively adjusts weights to find a linear boundary that separates the data into two classes.”

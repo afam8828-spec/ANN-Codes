@@ -1,0 +1,100 @@
+Practical 10: Neural Network + Logistic Regression (Corrected Code)
+
+🔹 Detailed Description (Viva Ready)
+
+In this practical, we train and evaluate two models:
+
+Logistic Regression (linear model)
+Artificial Neural Network (non-linear model)
+
+Both models are trained using PyTorch on the Iris dataset.
+
+The goal is to classify data into two classes (binary classification). Logistic regression is used as a baseline model, while the neural network is used to demonstrate how non-linear models can perform better.
+
+The training process includes:
+
+Forward propagation to compute predictions
+Loss calculation using binary cross entropy
+Backpropagation to update weights
+Evaluation using accuracy
+🔹 Main Concepts (Very Important for Viva)
+🔸 1. Logistic Regression
+
+👉 A linear model used for binary classification
+👉 Uses sigmoid function
+
+👉 Limitation:
+
+Cannot capture complex (non-linear) patterns
+🔸 2. Neural Network
+
+👉 Multi-layer model
+👉 Can learn non-linear relationships
+
+🔸 3. Sigmoid Function
+Converts output into probability (0–1)
+🔸 4. Binary Cross Entropy Loss
+
+👉 Measures difference between predicted and actual output
+
+🔸 5. Optimizers
+SGD → simple gradient descent
+Adam → faster and more efficient
+💻 Code Explanation (Simple + Sentence Based)
+🔹 Data Preparation
+Load Iris dataset
+Convert to binary classification
+Normalize features
+Split into training and testing
+🔹 Logistic Regression Model
+self.linear = nn.Linear(4,1)
+
+👉 Performs linear transformation
+
+self.sigmoid = nn.Sigmoid()
+
+👉 Converts output into probability
+
+Training
+Model predicts output
+Loss is calculated
+Backpropagation updates weights
+Evaluation
+Output converted to 0 or 1
+Accuracy calculated
+🔹 Neural Network Model
+self.fc1 = nn.Linear(4,8)
+
+👉 Hidden layer
+
+self.relu = nn.ReLU()
+
+👉 Adds non-linearity
+
+self.fc2 = nn.Linear(8,1)
+
+👉 Output layer
+
+Training
+
+Same process:
+
+Forward pass
+Loss calculation
+Backpropagation
+Weight update
+Evaluation
+
+Accuracy is calculated on test data
+
+🧠 Key Difference (Important for Viva)
+Model	Type	Capability
+Logistic Regression	Linear	Simple patterns
+Neural Network	Non-linear	Complex patterns
+🔥 Best Viva Explanation (5–6 Lines)
+
+👉 “In this practical, we implemented logistic regression and a neural network using PyTorch. Logistic regression is a linear model used for binary classification, while the neural network includes a hidden layer to learn non-linear patterns. Both models are trained using binary cross-entropy loss and evaluated using accuracy. The neural network generally performs better due to its ability to capture complex relationships.”
+
+🎯 Strong Viva Line
+
+👉 “Neural networks extend logistic regression by adding hidden layers, enabling them to learn non-linear decision boundaries.”

@@ -1,0 +1,188 @@
+Practical 6: Neural Network for Multi-class Classification
+🔹 Detailed Description (Viva Ready)
+
+In this practical, we build a neural network from scratch to perform multi-class classification using the Iris dataset.
+
+Unlike previous practicals (binary classification), here the model predicts more than two classes. The dataset contains different flower species, and the goal is to classify them correctly.
+
+The neural network consists of:
+
+Input layer
+Hidden layer (with ReLU activation)
+Output layer (with Softmax activation)
+
+The network is trained using:
+
+Forward propagation to compute outputs
+Backpropagation to update weights
+Cross-entropy loss to measure error
+
+This practical demonstrates how neural networks can be built manually and used for real-world classification problems.
+
+🔹 Main Concepts (Very Important for Viva)
+🔸 1. Multi-class Classification
+
+👉 Definition:
+Classification where output has more than two classes.
+
+👉 Example:
+
+Iris dataset → 3 flower types
+🔸 2. One-Hot Encoding
+
+👉 Definition:
+Converts class labels into binary vectors.
+
+👉 Example:
+
+Class 0 → [1 0 0]
+Class 1 → [0 1 0]
+Class 2 → [0 0 1]
+
+👉 This is required for neural networks.
+
+🔸 3. Feature Scaling (Standardization)
+
+👉 Definition:
+Transforms data so that mean = 0 and standard deviation = 1.
+
+👉 Why:
+
+Helps faster and stable learning
+🔸 4. ReLU Activation
+
+👉 Used in hidden layer
+👉 Removes negative values
+👉 Helps network learn faster
+
+🔸 5. Softmax Function
+
+👉 Definition:
+Converts outputs into probabilities.
+
+👉 Output values:
+
+Sum = 1
+Each value = probability of a class
+🔸 6. Cross-Entropy Loss
+
+👉 Definition:
+Measures difference between predicted and actual values.
+
+👉 Lower loss → better model
+
+🔸 7. Backpropagation
+
+👉 Updates weights using error
+👉 Uses gradients to minimize loss
+
+💻 Code Explanation (Step-by-Step in Sentences)
+🔹 Load Dataset
+data = load_iris()
+X = data.data
+y = data.target.reshape(-1, 1)
+
+The Iris dataset is loaded, which contains features of flowers and their class labels.
+
+🔹 One-Hot Encoding
+encoder = OneHotEncoder(...)
+y_encoded = encoder.fit_transform(y)
+
+The output labels are converted into one-hot format so that the neural network can process multi-class outputs.
+
+🔹 Feature Scaling
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+Input features are normalized so that all values are in the same range.
+
+🔹 Train-Test Split
+train_test_split(...)
+
+The dataset is divided into training and testing sets.
+
+Training → used for learning
+Testing → used for evaluation
+🔹 Activation Functions
+ReLU
+def relu(x):
+
+Used in hidden layer to introduce non-linearity.
+
+Softmax
+def softmax(x):
+
+Used in output layer to convert values into probabilities.
+
+🔹 Loss Function
+def cross_entropy(...)
+
+Measures how far predictions are from actual outputs.
+
+🔹 Initialize Weights
+W1, b1, W2, b2
+
+Weights and biases are initialized randomly for both layers.
+
+🔹 Forward Propagation
+Input → Hidden
+z1 = np.dot(X_train, W1) + b1
+a1 = relu(z1)
+
+Input is passed through hidden layer.
+
+Hidden → Output
+z2 = np.dot(a1, W2) + b2
+y_pred = softmax(z2)
+
+Final output probabilities are generated.
+
+🔹 Loss Calculation
+loss = cross_entropy(y_pred, y_train)
+
+Measures prediction error.
+
+🔹 Backpropagation
+Output Layer Error
+d_z2 = y_pred - y_train
+
+Calculates error at output layer.
+
+Hidden Layer Error
+d_z1 = d_a1 * relu_derivative(z1)
+
+Error is propagated backward.
+
+🔹 Weight Updates
+W1 -= lr * d_W1
+W2 -= lr * d_W2
+
+Weights are updated using gradient descent.
+
+🔹 Testing
+predictions = np.argmax(...)
+accuracy = ...
+
+The model predicts class labels and calculates accuracy.
+
+🧠 How Learning Happens (Simple Explanation)
+
+👉 Input → forward pass → prediction
+👉 Compare with actual → error
+👉 Backpropagate error → update weights
+👉 Repeat → improve accuracy
+
+🔥 Best Viva Explanation (5–6 Lines)
+
+👉 “In this practical, we implemented a neural network from scratch for multi-class classification using the Iris dataset. The model uses ReLU activation in the hidden layer and Softmax in the output layer. Forward propagation computes predictions, while backpropagation updates weights using cross-entropy loss. The model is trained iteratively and evaluated using accuracy.”
+
+⚠️ Important Viva Points
+Multi-class → more than 2 classes
+Softmax → probability output
+Cross-entropy → loss function
+ReLU → hidden layer activation
+Backprop → weight update
+Uses gradient descent
+🎯 Strong Viva Line
+
+👉 “Softmax ensures that the output layer produces probabilities for each class, making it suitable for multi-class classification.”

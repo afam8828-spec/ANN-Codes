@@ -1,0 +1,142 @@
+Practical 5: Forward Propagation & Backpropagation in ANN
+🔹 Detailed Description (Viva Ready)
+
+In this practical, we implement the training process of an Artificial Neural Network (ANN) using two main steps:
+
+Forward Propagation
+Backpropagation
+
+A neural network consists of layers of neurons connected with weights. The goal of training is to adjust these weights so that the network produces correct outputs.
+
+The process works as follows:
+
+The input is passed through the network (forward propagation) to produce an output
+The output is compared with the actual value to calculate error
+The error is sent backward (backpropagation) to update weights
+This process is repeated multiple times to minimize error
+
+This practical demonstrates how a neural network learns from data by adjusting weights using gradient-based learning.
+
+🔹 Main Concepts (Very Important for Viva)
+🔸 1. Forward Propagation
+
+👉 Definition:
+Forward propagation is the process of passing input data through the neural network layer by layer to obtain the output.
+
+👉 Explanation:
+
+Input → Hidden Layer → Output Layer
+Each neuron computes weighted sum + activation function
+Produces prediction
+
+👉 Simple Line:
+“Forward propagation is used to compute the output of the neural network.”
+
+🔸 2. Backpropagation
+
+👉 Definition:
+Backpropagation is the process of updating weights by propagating the error backward through the network.
+
+👉 Explanation:
+
+Calculate error (actual − predicted)
+Compute gradient
+Adjust weights to reduce error
+
+👉 Simple Line:
+“Backpropagation updates weights to minimize prediction error.”
+
+🔸 3. Activation Function (Sigmoid)
+σ(x)=
+1+e
+−x
+1
+	​
+
+Converts output into range (0,1)
+Helps introduce non-linearity
+🔸 4. Gradient Descent
+
+👉 Method used to minimize error by updating weights in the direction of negative gradient
+
+
+💻 Code Explanation (Part 1: Simple Neural Network Class)
+🔹 Initialization
+self.synaptic_weights = 2 * np.random.random((3, 1)) - 1
+Initializes weights randomly
+Values between -1 and 1
+🔹 Sigmoid Function
+def __sigmoid(self, x):
+Converts weighted sum into output
+🔹 Sigmoid Derivative
+def __sigmoid_derivative(self, x):
+
+👉 Used in backpropagation to calculate gradient
+
+🔹 Forward Propagation
+def learn(self, inputs):
+    return self.__sigmoid(np.dot(inputs, self.synaptic_weights))
+Computes output using weights
+This is forward propagation
+🔹 Training (Backpropagation)
+error = outputs - output
+Calculates difference between actual and predicted
+factor = np.dot(inputs.T, error * self.__sigmoid_derivative(output))
+Computes gradient
+self.synaptic_weights += factor
+
+👉 Updates weights → learning happens here
+
+💻 Code Explanation (Part 2: Multi-layer Neural Network)
+🔹 Input Data (XOR Problem)
+X = [[0,0], [0,1], [1,0], [1,1]]
+y = [[0], [1], [1], [0]]
+
+👉 This is non-linear problem (XOR)
+
+🔹 Weight Initialization
+weights_input_hidden
+weights_hidden_output
+Two layers:
+Input → Hidden
+Hidden → Output
+🔹 Forward Propagation
+hidden_layer_input = np.dot(X, weights_input_hidden)
+hidden_layer_activation = sigmoid(hidden_layer_input)
+Input → Hidden layer
+output_layer_activation = sigmoid(output_layer_input)
+Hidden → Output
+🔹 Error Calculation
+error = y - output_layer_activation
+Measures prediction error
+🔹 Backpropagation
+output_delta = error * sigmoid_derivative(output_layer_activation)
+Error at output layer
+hidden_delta = output_delta.dot(...) * sigmoid_derivative(...)
+Error propagated to hidden layer
+🔹 Weight Update
+weights_hidden_output += ...
+weights_input_hidden += ...
+
+👉 Weights updated → network learns
+
+🧠 How Learning Happens (Simple Explanation)
+
+👉 Forward pass → get output
+👉 Compare with actual → calculate error
+👉 Backward pass → adjust weights
+👉 Repeat → error reduces
+
+🔥 Best Viva Explanation (4–5 Lines)
+
+👉 “In this practical, we implemented forward propagation and backpropagation for training a neural network. Forward propagation computes the output by passing inputs through layers, while backpropagation updates weights using error and gradient descent. The network learns iteratively by minimizing error, enabling it to solve both linear and non-linear problems like XOR.”
+
+⚠️ Important Viva Points
+Forward → output calculation
+Backprop → weight update
+Uses sigmoid activation
+Uses gradient descent
+Can solve non-linear problems
+🎯 Smart Viva Line
+
+👉 “Backpropagation allows multi-layer neural networks to learn complex patterns by propagating error backward and updating weights efficiently.”

@@ -1,0 +1,170 @@
+Practical 8: Backpropagation Feed-Forward Neural Network
+🔹 Detailed Description (Viva Ready)
+
+In this practical, we implement a feed-forward neural network and train it using the backpropagation algorithm.
+
+A feed-forward neural network is a type of neural network where:
+
+Data flows only in one direction → input → hidden → output
+There are no loops or feedback connections
+
+The network is trained using backpropagation, which adjusts weights by propagating error backward through the network.
+
+The dataset used here is the XOR problem, which is a non-linear problem, meaning it cannot be solved by a single-layer perceptron. Therefore, a multi-layer network is required.
+
+This practical demonstrates how neural networks learn complex patterns using:
+
+Forward propagation
+Backpropagation
+Gradient descent
+🔹 Main Concepts (Very Important for Viva)
+🔸 1. Feed-Forward Neural Network
+
+👉 Definition:
+A neural network where information moves in one direction from input to output.
+
+👉 Structure:
+
+Input layer
+Hidden layer
+Output layer
+🔸 2. Backpropagation
+
+👉 Definition:
+A learning algorithm that updates weights by propagating error backward through the network.
+
+👉 Purpose:
+
+Minimize prediction error
+🔸 3. XOR Problem
+
+👉 Definition:
+A non-linear classification problem.
+
+Input	Output
+0 0	0
+0 1	1
+1 0	1
+1 1	0
+
+👉 Requires multi-layer network
+
+🔸 4. Sigmoid Activation Function
+Converts values into range (0–1)
+Used in both hidden and output layers
+🔸 5. Gradient Descent
+
+👉 Used to update weights in direction that reduces error
+
+💻 Code Explanation (Step-by-Step in Sentences)
+🔹 Activation Functions
+def sigmoid(x):
+
+Used to transform weighted sum into output.
+
+def sigmoid_derivative(x):
+
+Used in backpropagation to compute gradients.
+
+🔹 Dataset (XOR)
+X = [[0,0], [0,1], [1,0], [1,1]]
+y = [[0], [1], [1], [0]]
+
+This is a non-linear dataset, which requires a hidden layer.
+
+🔹 Network Architecture
+input_size = 2
+hidden_size = 4
+output_size = 1
+
+👉 Meaning:
+
+2 input neurons
+4 hidden neurons
+1 output neuron
+🔹 Weight Initialization
+W1, b1, W2, b2
+W1 → input to hidden
+W2 → hidden to output
+b1, b2 → bias terms
+
+Weights are initialized randomly to allow learning.
+
+🔹 Forward Propagation
+Step 1: Input → Hidden
+z1 = np.dot(X, W1) + b1
+a1 = sigmoid(z1)
+
+👉 Hidden layer processes input
+
+Step 2: Hidden → Output
+z2 = np.dot(a1, W2) + b2
+a2 = sigmoid(z2)
+
+👉 Final prediction is produced
+
+🔹 Error Calculation
+error = y - a2
+
+👉 Difference between actual and predicted output
+
+🔹 Backpropagation
+Output Layer Gradient
+d_a2 = error * sigmoid_derivative(a2)
+
+👉 Calculates how much output layer should change
+
+Hidden Layer Gradient
+d_a1 = np.dot(d_a2, W2.T) * sigmoid_derivative(a1)
+
+👉 Error is propagated backward
+
+🔹 Weight Updates
+W2 += lr * d_W2
+W1 += lr * d_W1
+
+👉 Weights updated to reduce error
+
+Bias Updates
+b2 += ...
+b1 += ...
+
+👉 Adjusts bias for better learning
+
+🔹 Training Loop
+for epoch in range(epochs):
+
+👉 Repeats process multiple times until model learns
+
+🔹 Final Prediction
+print(np.round(a2, 3))
+
+👉 Outputs values close to:
+
+[0]
+[1]
+[1]
+[0]
+
+👉 Correct XOR output
+
+🧠 How Learning Happens (Simple Explanation)
+
+👉 Forward pass → compute output
+👉 Compare with actual → calculate error
+👉 Backward pass → update weights
+👉 Repeat → error reduces
+
+🔥 Best Viva Explanation (5–6 Lines)
+
+👉 “In this practical, we implemented a feed-forward neural network trained using backpropagation. The network processes input using forward propagation and computes error using the sigmoid activation function. Backpropagation is used to update weights by propagating error backward. The model successfully learns the XOR problem, which is a non-linear classification task.”
+
+⚠️ Important Viva Points
+Feed-forward → one-direction flow
+Backprop → weight update using error
+Uses sigmoid activation
+Solves non-linear problems
+Uses gradient descent
+🎯 Strong Viva Line
+
+👉 “Backpropagation allows multi-layer networks to learn non-linear relationships by adjusting weights layer by layer.”

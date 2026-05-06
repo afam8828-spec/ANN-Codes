@@ -1,0 +1,159 @@
+Practical 7: ART (Adaptive Resonance Theory) Neural Network
+🔹 Detailed Description (Viva Ready)
+
+In this practical, we implement an ART1 (Adaptive Resonance Theory) neural network for pattern classification.
+
+ART networks are a type of neural network that use unsupervised learning, meaning they do not require labeled data. Instead, they automatically group similar input patterns into clusters.
+
+The main idea of ART is to solve the stability-plasticity problem:
+
+Stability → The network should not forget previously learned patterns
+Plasticity → The network should be able to learn new patterns
+
+The ART network compares each input with existing categories. If the similarity is high enough, it assigns the input to that category. Otherwise, it creates a new category.
+
+🔹 Main Concepts (Very Important for Viva)
+🔸 1. Unsupervised Learning
+
+👉 Definition:
+Learning without labeled outputs.
+
+👉 In ART:
+
+No target values
+Network groups similar patterns automatically
+🔸 2. Clustering
+
+👉 Definition:
+Grouping similar data points together.
+
+👉 ART forms clusters based on similarity.
+
+🔸 3. Vigilance Parameter (ρ)
+
+👉 Definition:
+A threshold that controls how strict the matching is.
+
+High vigilance → more clusters (strict matching)
+Low vigilance → fewer clusters (loose matching)
+
+👉 In your code:
+
+vigilance = 0.8
+🔸 4. Stability-Plasticity Dilemma
+
+👉 ART solves this problem:
+
+Keeps old knowledge (stability)
+Learns new patterns (plasticity)
+🔸 5. Complement Coding
+
+👉 Definition:
+Expands input vector by adding its complement.
+
+Example:
+
+[1,0,0,1] → [1,0,0,1, 0,1,1,0]
+
+👉 Purpose:
+
+Prevents category overlap
+Improves learning
+💻 Code Explanation (Step-by-Step in Sentences)
+🔹 Class Definition
+class ART1:
+
+We create a class to represent the ART network.
+
+🔹 Initialization
+self.weights = []
+self.num_categories = 0
+Stores category weights
+Tracks number of clusters
+🔹 Complement Coding
+def complement_code(self, input_vector):
+
+👉 Converts input into extended form:
+
+[x, 1 - x]
+
+👉 Helps in better pattern comparison
+
+🔹 Match Function
+def match(self, input_vector, weight):
+
+👉 Measures similarity between:
+
+Input vector
+Stored category
+
+Formula:
+
+Match = overlap / total input
+
+👉 Uses:
+
+np.minimum()
+🔹 Training Process
+def train(self, inputs):
+
+👉 Steps:
+
+Convert inputs using complement coding
+Compare with existing categories
+If match ≥ vigilance:
+Update that category
+Else:
+Create new category
+✔️ Category Update
+self.weights[i] = np.minimum(w, x)
+
+👉 Keeps common features between input and category
+
+✔️ New Category
+self.weights.append(x)
+
+👉 Creates new cluster
+
+🔹 Prediction
+def predict(self, input_vector):
+
+👉 Finds which category input belongs to
+
+If match found → return category index
+Else → return -1
+🔹 Dataset
+X = [...]
+
+👉 Binary patterns used for clustering
+
+🔹 Training
+art.train(X)
+
+👉 Learns patterns and forms clusters
+
+🔹 Output
+print(...)
+
+👉 Displays which pattern belongs to which category
+
+🧠 How ART Works (Simple Explanation)
+
+👉 Input comes → compare with existing categories
+👉 If similar → assign to that category
+👉 If not → create new category
+👉 Repeat for all inputs
+
+🔥 Best Viva Explanation (5–6 Lines)
+
+👉 “In this practical, we implemented an ART1 neural network which performs unsupervised learning. The network clusters similar input patterns based on a vigilance parameter. If the similarity between input and existing category is high, it is assigned to that category; otherwise, a new category is created. ART networks solve the stability-plasticity problem by retaining old knowledge while learning new patterns.”
+
+⚠️ Important Viva Points
+ART uses unsupervised learning
+Forms clusters automatically
+Uses vigilance parameter
+Uses complement coding
+Solves stability-plasticity problem
+🎯 Strong Viva Line
+
+👉 “ART networks dynamically create new categories when input patterns do not match existing ones, making them highly adaptive.”

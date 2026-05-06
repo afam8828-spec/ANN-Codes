@@ -1,0 +1,68 @@
+✅ Practical 2: ANDNOT using McCulloch-Pitts Model
+🔹 Detailed Description (Viva Ready)
+
+In this practical, we implement the ANDNOT logic function using the McCulloch-Pitts (MCP) neuron model.
+
+The McCulloch-Pitts neuron is one of the earliest and simplest models of an artificial neuron. It works based on the idea of weighted inputs and a threshold value to produce a binary output (0 or 1).
+
+In this experiment, we simulate how a neuron can behave like a logical gate. Specifically, we implement the ANDNOT function, where the output is 1 only when the first input is 1 and the second input is 0.
+
+The neuron calculates a weighted sum of inputs, compares it with a threshold, and then decides whether to activate (output 1) or not (output 0). This demonstrates how neural networks can perform basic logical operations.
+
+🔹 Truth Table (ANDNOT)
+x1	x2	Output
+1	1	0
+1	0	1
+0	1	0
+0	0	0
+💻 Code (Same Simple Style)
+# ANDNOT using McCulloch-Pitts Model
+
+inputs = [(1,1), (1,0), (0,1), (0,0)]
+
+w1 = 1
+w2 = -1
+theta = 1
+
+for x1, x2 in inputs:
+    net = x1*w1 + x2*w2
+    
+    if net >= theta:
+        output = 1
+    else:
+        output = 0
+    
+    print("Input:", x1, x2, "Output:", output)
+⚙️ Explanation of Code (In Sentences)
+🔹 Inputs
+
+The program starts by defining all possible input combinations for two variables. These combinations represent the truth table of a logical function.
+
+🔹 Weights and Threshold
+
+We assign weights to each input. The first input has a positive weight, while the second input has a negative weight. This negative weight helps in implementing the “NOT” part of the ANDNOT logic. A threshold value is also defined, which determines when the neuron should activate.
+
+🔹 Net Calculation
+
+For each input pair, the program calculates the weighted sum using the formula:
+
+net = x1*w1 + x2*w2
+
+This represents how much total signal the neuron receives.
+
+🔹 Activation Function
+
+The neuron then compares the net value with the threshold. If the net value is greater than or equal to the threshold, the neuron produces output 1; otherwise, it produces output 0. This is similar to a step activation function.
+
+🔹 Output
+
+Finally, the program prints the input values along with the corresponding output, showing how the MCP neuron behaves like an ANDNOT gate.
+
+🧠 Important Viva Points
+MCP neuron gives binary output
+Uses weights and threshold
+Can implement logical gates
+Limited because weights are fixed (no learning)
+🔥 Best Viva Answer (2–3 Lines)
+
+👉 “In this practical, we implemented the ANDNOT logic using the McCulloch-Pitts neuron. The neuron computes a weighted sum of inputs and compares it with a threshold to produce binary output, demonstrating how neural networks can simulate logical operations.”

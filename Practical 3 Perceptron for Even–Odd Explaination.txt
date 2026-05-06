@@ -1,0 +1,129 @@
+Practical 3: Perceptron for Even–Odd Recognition
+🔹 Detailed Description (Viva Ready)
+
+In this practical, we implement a Perceptron Neural Network to classify numbers as even or odd.
+
+The perceptron is the simplest form of a neural network, introduced by Rosenblatt. It works as a binary classifier, meaning it can divide inputs into two categories.
+
+In this experiment, instead of directly using numbers (0–9), we convert them into binary representation (ASCII-like encoding). This is important because the perceptron does not understand numerical patterns directly but works better with feature-based input.
+
+The perceptron learns by:
+
+Taking input values
+Computing a weighted sum
+Applying an activation function
+Comparing predicted output with actual output
+Updating weights using the learning rule
+
+The goal is to make the perceptron learn the pattern that:
+
+Even numbers → output 0
+Odd numbers → output 1
+
+This practical demonstrates how a neural network can learn from data and improve predictions over time.
+
+🔹 Important Concept (Very Important for Viva)
+
+👉 Parity (even/odd) depends on the last binary digit.
+
+If last bit = 0 → Even
+If last bit = 1 → Odd
+
+That’s why binary representation works better than raw numbers.
+
+💻 Code Explanation (Step-by-Step in Sentences)
+🔹 Training Data
+X = [
+    [0,0,0,0],
+    ...
+]
+Y = [0,1,0,1,...]
+
+The input data consists of numbers from 0 to 9 represented in binary format. Each number is expressed as a 4-bit vector.
+
+The output labels are defined such that:
+
+Even numbers are labeled as 0
+Odd numbers are labeled as 1
+
+This makes it a supervised learning problem, where the model learns from labeled examples.
+
+🔹 Initialization
+w = np.zeros(4)
+b = 0
+lr = 0.1
+
+We initialize:
+
+Weights to zero (one weight per input feature)
+Bias to zero
+Learning rate to control how fast the model learns
+
+At this stage, the perceptron has no knowledge and will learn during training.
+
+🔹 Training Loop
+for epoch in range(10):
+
+The training is repeated multiple times (epochs) so that the perceptron can gradually improve its predictions.
+
+🔹 Net Input Calculation
+net = np.dot(w, x) + b
+
+For each input, the perceptron calculates a weighted sum of inputs plus bias.
+
+This represents the total signal received by the neuron.
+
+🔹 Activation Function
+if net >= 0:
+    output = 1
+else:
+    output = 0
+
+A step activation function is used to convert the net value into a binary output.
+
+If the value is positive → output = 1
+Otherwise → output = 0
+
+This is how the perceptron makes a decision.
+
+🔹 Error Calculation
+error = target - output
+
+The error represents the difference between the actual output and predicted output.
+
+If error = 0 → correct prediction
+If error ≠ 0 → model needs improvement
+🔹 Weight Update Rule
+w = w + lr * error * x
+b = b + lr * error
+
+This is the Perceptron Learning Rule.
+
+The weights and bias are updated only when there is an error. This allows the model to adjust itself and improve future predictions.
+
+🔹 Testing Phase
+for i in range(len(X)):
+
+After training, the model is tested using the same inputs.
+
+The perceptron again computes output using learned weights and prints whether each input is even or odd.
+
+🧠 How Learning Happens (Simple Explanation)
+
+👉 Initially, the perceptron gives wrong outputs because weights are zero.
+👉 When it makes a mistake, it adjusts weights.
+👉 After multiple iterations, it learns the correct pattern.
+
+🔥 Best Viva Explanation (3–4 Lines)
+
+👉 “In this practical, we implemented a perceptron to classify numbers as even or odd using binary input representation. The model calculates weighted sum, applies a step activation function, and updates weights using perceptron learning rule whenever there is an error. After training, it correctly classifies inputs based on learned patterns.”
+
+⚠️ Important Viva Points
+Perceptron is a supervised learning algorithm
+Uses step activation function
+Works only for linearly separable data
+Binary input helps in feature extraction
+Learning is iterative and error-driven
+🎯 Smart Viva Line (Use this to impress examiner)
+
+👉 “The perceptron learns that the last binary bit determines parity, so it adjusts weights to focus on that feature.”
